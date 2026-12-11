@@ -1,0 +1,7 @@
+# Base dependencies: build the deck, run the three checks, verify the archive.
+# Versions are the ones the deliverable was produced and verified with.
+python-pptx==1.0.2
+PyMuPDF==1.26.5
+Pillow==13.0.0
+# Pure-Python PDF fallback for machines without LibreOffice.
+reportlab==4.3.0

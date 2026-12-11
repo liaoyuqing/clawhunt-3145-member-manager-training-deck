@@ -1,0 +1,8 @@
+$ python scripts/build_deck.py
+exit_code=0
+
+PPTX  deck/member-manager-training-deck.pptx  455,656 bytes  slides=33
+PDF   deck/member-manager-training-deck.pdf  1,723,389 bytes
+META  pages=33 pdf_pages=33 notes=33/33
+TOC   [(1, '会籍与权益', 4), (2, '会员档案维护', 6), (3, '能力卡与需求卡的写法', 10), (4, '入会后 30 天引导', 15), (5, '需求挖掘提问法', 17), (6, '匹配复核', 19), (7, '续约与挽回', 21), (8, '背书规则与边界', 23), (9, '认证 L1–L4 与权限', 25), (10, '副驾与员工 AI 助手用法', 27)]
+RESULT: BUILD OK

@@ -1,0 +1,7 @@
+$ python scripts/render_wireframe.py --smoke
+exit_code=0
+
+SVG   assets/wireframe-member-profile.svg  8,169 bytes
+SMOKE preview/wireframe-member-profile.pymupdf.png  1600x1000 (not the deliverable)
+RENDERER pymupdf-fallback size=1600x1000
+RESULT: SMOKE OK deliverable_untouched=1

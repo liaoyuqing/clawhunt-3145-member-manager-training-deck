@@ -1,0 +1,9 @@
+$ asset inventory
+
+deck/member-manager-training-deck.pptx                  455,656 bytes  (sha256 changes on rebuild; see scripts/verify_manifest.json)
+deck/member-manager-training-deck.pdf                 1,723,389 bytes  (sha256 changes on rebuild; see scripts/verify_manifest.json)
+assets/wireframe-member-profile.svg                       8,169 bytes  (sha256 changes on rebuild; see scripts/verify_manifest.json)
+assets/wireframe-member-profile.png                     331,532 bytes  (sha256 changes on rebuild; see scripts/verify_manifest.json)
+preview size: 3200x2000
+preview distinct colours: 7745
+slides: 33  slides_with_notes: 33

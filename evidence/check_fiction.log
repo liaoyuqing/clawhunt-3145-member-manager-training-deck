@@ -1,0 +1,19 @@
+$ python scripts/check_fiction.py
+exit_code=0
+
+  ok  云汀生物
+  ok  何嘉树
+  ok  周予安
+  ok  唐雨桐
+  ok  星栖智造
+  ok  望舒数据
+  ok  林望舒
+  ok  沈砚舟
+  ok  澜屿精工
+  ok  禾序新材
+  ok  邵文清
+  ok  陈亦然
+  ok  青柏医疗
+  ok  顾清和
+names=14 outside_whitelist=0
+RESULT: PASS names=14 outside_whitelist=0

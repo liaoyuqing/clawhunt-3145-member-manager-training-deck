@@ -1,0 +1,7 @@
+$ python scripts/render_wireframe.py
+exit_code=0
+
+SVG   assets/wireframe-member-profile.svg  8,169 bytes
+PNG   assets/wireframe-member-profile.png  331,532 bytes  3200x2000
+RENDERER chromium scale=2.0
+RESULT: WIREFRAME OK

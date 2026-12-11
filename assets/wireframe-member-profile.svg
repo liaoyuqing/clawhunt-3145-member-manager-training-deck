@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Member profile page wireframe (fictional data). Editable SVG source:
+     every label is a <text> node, every region a named <g>.
+     Rendered to assets/wireframe-member-profile.png by scripts/render_wireframe.py. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000"
+     font-family="Microsoft YaHei, Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <style>
+      .frame { fill: #ffffff; stroke: #c9d3df; stroke-width: 2; }
+      .bar   { fill: #12233b; }
+      .tabon { fill: #2f6feb; }
+      .dim   { fill: #6b7785; }
+      .ink   { fill: #1f2d3d; }
+      .line  { stroke: #dde4ec; stroke-width: 1; }
+      .chip  { fill: #eef3fa; stroke: #cfdcef; stroke-width: 1; }
+      .ghost { fill: #f2f5f9; }
+      .acc   { fill: #2f6feb; }
+      .good  { fill: #0e8a5f; }
+      .warn  { fill: #b7791f; }
+    </style>
+  </defs>
+
+  <!-- canvas -->
+  <rect x="0" y="0" width="1600" height="1000" fill="#e9eef5"/>
+
+  <!-- ============ window frame ============ -->
+  <g id="window">
+    <rect class="frame" x="40" y="30" width="1520" height="940" rx="10"/>
+    <rect class="bar" x="40" y="30" width="1520" height="56" rx="10"/>
+    <rect class="bar" x="40" y="72" width="1520" height="14"/>
+    <circle cx="72" cy="58" r="7" fill="#f26d6d"/>
+    <circle cx="96" cy="58" r="7" fill="#f2c94c"/>
+    <circle cx="120" cy="58" r="7" fill="#6fcf97"/>
+    <text x="150" y="64" fill="#e6edf7" font-size="19">员工工作台 · 会员档案</text>
+    <text x="1396" y="64" fill="#9fb2c9" font-size="17">内部系统 · 演示数据</text>
+  </g>
+
+  <!-- ============ page header: name / level / owner / tags ============ -->
+  <g id="header">
+    <text x="80" y="140" class="ink" font-size="30" font-weight="bold">澜屿精工</text>
+    <rect class="chip" x="230" y="114" width="108" height="34" rx="6"/>
+    <text x="244" y="137" class="acc" font-size="17">标准版</text>
+    <text x="372" y="137" class="dim" font-size="17">负责会员经理</text>
+    <text x="500" y="137" class="ink" font-size="17" font-weight="bold">陈亦然</text>
+    <text x="620" y="137" class="dim" font-size="17">标签</text>
+    <rect class="chip" x="672" y="114" width="118" height="34" rx="17"/>
+    <text x="690" y="137" class="ink" font-size="15">精密加工</text>
+    <rect class="chip" x="800" y="114" width="94" height="34" rx="17"/>
+    <text x="818" y="137" class="ink" font-size="15">小批量</text>
+    <rect class="chip" x="904" y="114" width="132" height="34" rx="17"/>
+    <text x="922" y="137" class="ink" font-size="15">汽车零部件</text>
+    <line class="line" x1="80" y1="176" x2="1520" y2="176"/>
+  </g>
+
+  <!-- ============ tabs ============ -->
+  <g id="tabs">
+    <rect x="80" y="190" width="92" height="42" rx="6" class="tabon"/>
+    <text x="106" y="218" fill="#ffffff" font-size="17">概览</text>
+    <text x="196" y="218" class="dim" font-size="17">能力卡</text>
+    <text x="286" y="218" class="dim" font-size="17">需求卡</text>
+    <text x="376" y="218" class="dim" font-size="17">联系人</text>
+    <text x="466" y="218" class="dim" font-size="17">跟进记录</text>
+    <text x="576" y="218" class="dim" font-size="17">商机</text>
+    <text x="646" y="218" class="dim" font-size="17">活动</text>
+    <text x="716" y="218" class="dim" font-size="17">背书</text>
+    <line class="line" x1="80" y1="232" x2="1520" y2="232"/>
+  </g>
+
+  <!-- ============ main column ============ -->
+  <g id="panel-basic">
+    <rect class="ghost" x="80" y="260" width="880" height="252" rx="8"/>
+    <text x="104" y="294" class="ink" font-size="18" font-weight="bold">企业信息</text>
+    <text x="104" y="336" class="dim" font-size="15">企业全称</text>
+    <text x="228" y="336" class="ink" font-size="15">澜屿精工（虚构示例）有限公司</text>
+    <text x="104" y="372" class="dim" font-size="15">行业与主营</text>
+    <text x="228" y="372" class="ink" font-size="15">精密结构件加工，汽车与传感器小批量试制</text>
+    <text x="104" y="408" class="dim" font-size="15">规模</text>
+    <text x="228" y="408" class="ink" font-size="15">120–200 人 · 年营收 5000 万–1 亿</text>
+    <text x="104" y="444" class="dim" font-size="15">会籍到期日</text>
+    <text x="228" y="444" class="ink" font-size="15">2027-03-31</text>
+    <text x="104" y="480" class="dim" font-size="15">关键联系人</text>
+    <text x="228" y="480" class="ink" font-size="15">何嘉树 · 研发负责人（技术确认）</text>
+  </g>
+
+  <g id="panel-cards">
+    <rect class="ghost" x="80" y="530" width="428" height="250" rx="8"/>
+    <text x="104" y="564" class="ink" font-size="18" font-weight="bold">能力卡</text>
+    <text x="104" y="602" class="ink" font-size="15">精密结构件小批量试制（50–500 件）</text>
+    <text x="104" y="632" class="dim" font-size="14">周期 15–20 个工作日 · 首件一次通过</text>
+    <rect class="chip" x="104" y="648" width="86" height="28" rx="14"/>
+    <text x="120" y="668" class="dim" font-size="13">已确认</text>
+  </g>
+
+  <g id="panel-demands">
+    <rect class="ghost" x="532" y="530" width="428" height="250" rx="8"/>
+    <text x="556" y="564" class="ink" font-size="18" font-weight="bold">需求卡</text>
+    <text x="556" y="602" class="ink" font-size="15">寻找汽车传感器支架二级供应商</text>
+    <text x="556" y="632" class="dim" font-size="14">月 2 万件 · 时间窗本月 · 待确认 2 项</text>
+    <rect class="chip" x="556" y="648" width="86" height="28" rx="14"/>
+    <text x="572" y="668" class="warn" font-size="13">待确认</text>
+  </g>
+
+  <!-- ============ right rail ============ -->
+  <g id="rail">
+    <rect class="ghost" x="992" y="260" width="528" height="520" rx="8"/>
+    <text x="1016" y="294" class="ink" font-size="18" font-weight="bold">待办与提醒</text>
+    <circle cx="1024" cy="330" r="5" class="warn"/>
+    <text x="1042" y="336" class="ink" font-size="15">续约到期前 90 天（2026-12-31 触发）</text>
+    <circle cx="1024" cy="366" r="5" class="acc"/>
+    <text x="1042" y="372" class="ink" font-size="15">需求卡 2 项字段待确认</text>
+    <circle cx="1024" cy="402" r="5" class="good"/>
+    <text x="1042" y="408" class="ink" font-size="15">上周跟进记录已归档</text>
+    <line class="line" x1="1016" y1="436" x2="1496" y2="436"/>
+    <text x="1016" y="470" class="ink" font-size="18" font-weight="bold">最近跟进</text>
+    <text x="1016" y="506" class="dim" font-size="14">12-02 与何嘉树确认图纸公差</text>
+    <text x="1016" y="536" class="dim" font-size="14">11-26 首次访谈，产出需求卡 1 张</text>
+    <text x="1016" y="566" class="dim" font-size="14">11-20 会员开通，档案补齐 9/9</text>
+    <line class="line" x1="1016" y1="596" x2="1496" y2="596"/>
+    <text x="1016" y="630" class="ink" font-size="18" font-weight="bold">商机</text>
+    <text x="1016" y="666" class="dim" font-size="14">1 条 · 推进中（金额以报价单为准）</text>
+    <line class="line" x1="1016" y1="700" x2="1496" y2="700"/>
+    <text x="1016" y="734" class="ink" font-size="18" font-weight="bold">背书记录</text>
+    <text x="1016" y="762" class="dim" font-size="14">暂无 · 对外承诺须 L3 会签</text>
+  </g>
+
+  <!-- ============ bottom hint bar ============ -->
+  <g id="hintbar">
+    <rect class="ghost" x="80" y="812" width="1440" height="64" rx="8"/>
+    <text x="104" y="850" class="dim" font-size="15">提示：八个页签对应八类动作；档案缺项会直接影响匹配结果与续约预警。</text>
+  </g>
+
+  <!-- ============ floating AI assistant (bottom-right) ============ -->
+  <g id="ai-assistant">
+    <rect x="1188" y="898" width="336" height="56" rx="28" fill="#ffffff" stroke="#2f6feb" stroke-width="2"/>
+    <circle cx="1222" cy="926" r="12" fill="#2f6feb"/>
+    <text x="1216" y="932" fill="#ffffff" font-size="13" font-weight="bold">AI</text>
+    <text x="1246" y="932" class="ink" font-size="17" font-weight="bold">员工 AI 助手</text>
+    <text x="1380" y="932" class="dim" font-size="14">⌘K / Ctrl+K</text>
+  </g>
+</svg>

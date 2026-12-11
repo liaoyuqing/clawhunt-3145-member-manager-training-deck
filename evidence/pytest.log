@@ -1,0 +1,19 @@
+$ python -m pytest -q -o addopts= -p no:randomly
+exit_code=0
+
+..................................................                       [100%]
+============================== warnings summary ===============================
+tests/test_deck.py::test_pdf_exists_and_matches
+tests/test_deck.py::test_pdf_exists_and_matches
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/test_deck.py::test_pdf_exists_and_matches
+tests/test_deck.py::test_pdf_exists_and_matches
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/test_deck.py::test_pdf_exists_and_matches
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+50 passed, 5 warnings in <elapsed>s
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

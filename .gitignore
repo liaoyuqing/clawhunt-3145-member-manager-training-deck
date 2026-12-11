@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.lo-profile/
+lo-profile-*/
+*.log
+!evidence/*.log
+preview/
+_preview/
+

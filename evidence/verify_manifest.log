@@ -1,0 +1,5 @@
+$ python scripts/fetch_and_verify.py --write-manifest --log-only
+exit_code=0
+
+manifest scripts/verify_manifest.json files=38 repo_files=39 bytes=2681875
+RESULT: PASS commit=manifest files=38 bytes=2681875 sha_mismatch=0 extra=1

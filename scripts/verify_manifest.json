@@ -1,0 +1,165 @@
+{
+  "commit_resolution": "runtime: commits/<ref>.atom; the manifest cannot embed the sha of the commit that contains it",
+  "files": {
+    ".gitignore": {
+      "bytes": 103,
+      "sha256": "87e9f22419f1e2faf21a67c4e10577d0de395d9081eaf6c008d385f5ae1e794a"
+    },
+    "README.md": {
+      "bytes": 10824,
+      "sha256": "b112de376cdac426120d3422d034d89e3f79a085033dfc56cc75f860c651424a"
+    },
+    "assets/wireframe-member-profile.png": {
+      "bytes": 331532,
+      "sha256": "57d4dc4ef68e51e778df36e7514c904f1d6375ce358ce23628cd367c8891cf08"
+    },
+    "assets/wireframe-member-profile.svg": {
+      "bytes": 8169,
+      "sha256": "b1e531a38ec473e7fdfb30a79131c2723be6a5aacf491dcbb0257412e0bc239a"
+    },
+    "deck/build_meta.json": {
+      "bytes": 470,
+      "sha256": "a58a478da8730345801f4a65393832503470e103afac1fecf2bc24af81e884f4"
+    },
+    "deck/member-manager-training-deck.pdf": {
+      "bytes": 1723389,
+      "sha256": "5579fee20291bec7a2dea83a237e5c22c7a21fd606e640582bfc6cfe5d0a0aa8"
+    },
+    "deck/member-manager-training-deck.pptx": {
+      "bytes": 455656,
+      "sha256": "338966fa4cda8a12360eeb25303db788a250b167e3ca2043f7dc459b85e87271"
+    },
+    "evidence/assets.log": {
+      "bytes": 649,
+      "sha256": "de8c33d86c14d839e536cfb810aaf8f727a4ff9438771fba2c1e0ca0798f89b1"
+    },
+    "evidence/build.log": {
+      "bytes": 586,
+      "sha256": "a03ca15aaa4fbac1f30cab9493773fd64d20d799910c86c8aaf5a2868adb44b9"
+    },
+    "evidence/check_content_safety.log": {
+      "bytes": 168,
+      "sha256": "8e3a3255539fbbf7e1ba0b603af8be28548a99b5b781fe160da99e591b73f2ba"
+    },
+    "evidence/check_deck.log": {
+      "bytes": 637,
+      "sha256": "5b92584642d1494b1ae90838ee5ea37f90d79e7c6fe26b4c5a1c2442d7b2ca42"
+    },
+    "evidence/check_fiction.log": {
+      "bytes": 379,
+      "sha256": "87f0cc18445fd1235baaa1333dd703c229a6e46db35b4ae82528376238edeab7"
+    },
+    "evidence/pytest.log": {
+      "bytes": 1004,
+      "sha256": "2c49cb3bc1f4fd055f65255582d1aecc3fc8161e4ee2c1c1c3893bde131cdbf6"
+    },
+    "evidence/verify_manifest.log": {
+      "bytes": 233,
+      "sha256": "b46b2687f57bef940679e0e2bbaf254835f34ddd8dc16bb51e3420c4b4f44eaa"
+    },
+    "evidence/wireframe-smoke.log": {
+      "bytes": 286,
+      "sha256": "01b2e4142ef77200526752f7ea60ba296acfd082dab1fba662bd71e180d7813b"
+    },
+    "evidence/wireframe.log": {
+      "bytes": 229,
+      "sha256": "9d2cca62d2300759e999a3f635e5d97fcad10689f61def137993f21484fb155c"
+    },
+    "pytest.ini": {
+      "bytes": 54,
+      "sha256": "63d2d16d09ffac6af35c37894465ff5fda0f528400c04ea11195910526b03f28"
+    },
+    "requirements-optional.txt": {
+      "bytes": 255,
+      "sha256": "2ec9e11dc61dac47155b65367e84464513f3de1c0515034149d38b036177cc52"
+    },
+    "requirements.txt": {
+      "bytes": 279,
+      "sha256": "01215a88969437c889494bb391b731b81a53a2f544b96b003c5e44f71a4ae331"
+    },
+    "scripts/_blocklist.py": {
+      "bytes": 2151,
+      "sha256": "b91a41f2b768d638e6f62c3944a2fe85add0c7369fe495a8d9e7a22d56f5813c"
+    },
+    "scripts/build_deck.py": {
+      "bytes": 17140,
+      "sha256": "ba57a135934e33681265d622075630b36b378262968e97fed42104a407c5076b"
+    },
+    "scripts/check_content_safety.py": {
+      "bytes": 7419,
+      "sha256": "de4493c422b1a2d79e6e56ef2d6542c611ed11d14cbc4deda0c786dce3d01a7c"
+    },
+    "scripts/check_deck.py": {
+      "bytes": 9625,
+      "sha256": "d8b0c5e80ecbbfe19a0d02ad3ffbd3194c22dc2fe3cd02713a7f1b3106cf04a5"
+    },
+    "scripts/check_fiction.py": {
+      "bytes": 5957,
+      "sha256": "dd3a349aebce9bac9e0bf89e2dcc0bc853aa8eb119fdb723fdbb4513733ed878"
+    },
+    "scripts/collect_evidence.py": {
+      "bytes": 7473,
+      "sha256": "259bb3a5bd114b279af8a77412c79225c5428c5febab5e373514165c8923a691"
+    },
+    "scripts/deck_content.py": {
+      "bytes": 45709,
+      "sha256": "899602110f97b6a6173305d31b1d01cd0452237c3517f01f3dc0f7901f298426"
+    },
+    "scripts/export_pdf_fallback.py": {
+      "bytes": 17845,
+      "sha256": "37537c2aa8f2df03c7ba292627890749ca564964631509a05f83f06d5812ddf8"
+    },
+    "scripts/fetch_and_verify.py": {
+      "bytes": 8973,
+      "sha256": "f36386b8e5ce4e3a684a58e06aa2cd099cd285edcc3461e59f4217c48701f06a"
+    },
+    "scripts/render_wireframe.py": {
+      "bytes": 5477,
+      "sha256": "3896a2f75a4e33d7f3433862925e7f6fb911e1109a026a6b84c1a59010ef6adf"
+    },
+    "tests/_helpers.py": {
+      "bytes": 619,
+      "sha256": "e51d3c9ffe5e655e2c24a8288be70b8c2611328934206ff88366fc02da1d010f"
+    },
+    "tests/conftest.py": {
+      "bytes": 192,
+      "sha256": "c202ab21f68eac7d8010f67fcae310f705613ca11d56907a022c1d5598b55c13"
+    },
+    "tests/test_assets.py": {
+      "bytes": 1301,
+      "sha256": "d7dabe325a614e0dfb1fe85a9d5f65f36dd16ab9d990d97222a99996c8c9fdcf"
+    },
+    "tests/test_checks.py": {
+      "bytes": 1598,
+      "sha256": "9b70166df1f38c2897fc9b32efa064b592b78bd85d972f9fabf152108e12a508"
+    },
+    "tests/test_deck.py": {
+      "bytes": 4264,
+      "sha256": "5e42460320b4cdbe8db727afbde456010b21d420543f0a5147e27f98272e2093"
+    },
+    "tests/test_negative_controls.py": {
+      "bytes": 3306,
+      "sha256": "6e7175356ab76f9cf2a93bd0a94e30d016c57f4ce3efb4fc4115fab4eabd3290"
+    },
+    "tests/test_pdf_fallback.py": {
+      "bytes": 2889,
+      "sha256": "2dd7d0f5e84e2c0d45684ca963c294d9051ab1cacf101e3ed08b9bd118b4b944"
+    },
+    "tests/test_renderer_contract.py": {
+      "bytes": 2137,
+      "sha256": "b245e2227cda1c4a24494c78ec854a7e3e554d1fe8a416f9c356a72dd3495c68"
+    },
+    "tests/test_verify_manifest.py": {
+      "bytes": 2898,
+      "sha256": "a3019701ad932fbb0949f992231d937855bba37ff869152f65af6a3f357d13fd"
+    }
+  },
+  "files_count": 38,
+  "fixed_point": "the manifest cannot hash itself: files_count + 1 == repo_files_count",
+  "pinned_commit": "",
+  "ref": "main",
+  "repo": "liaoyuqing/clawhunt-3145-member-manager-training-deck",
+  "repo_files_count": 39,
+  "schema": 1,
+  "total_bytes": 2681875
+}

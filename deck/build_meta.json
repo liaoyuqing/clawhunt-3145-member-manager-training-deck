@@ -1,0 +1,22 @@
+{
+  "pages": 33,
+  "pdf_pages": 33,
+  "notes_nonempty": 33,
+  "chapters": 10,
+  "chapter_pages": {
+    "1": 4,
+    "2": 6,
+    "3": 10,
+    "4": 15,
+    "5": 17,
+    "6": 19,
+    "7": 21,
+    "8": 23,
+    "9": 25,
+    "10": 27
+  },
+  "pptx_bytes": 455656,
+  "pdf_bytes": 1723389,
+  "pptx_sha256": "338966fa4cda8a12360eeb25303db788a250b167e3ca2043f7dc459b85e87271",
+  "pdf_sha256": "5579fee20291bec7a2dea83a237e5c22c7a21fd606e640582bfc6cfe5d0a0aa8"
+}

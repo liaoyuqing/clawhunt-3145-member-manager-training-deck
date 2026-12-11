@@ -1,0 +1,5 @@
+$ python scripts/check_content_safety.py
+exit_code=0
+
+files=39 hits=0 word_skip=1 credential_scan=all
+RESULT: PASS files=39 hits=0 word_skip=1 credential_scan=all

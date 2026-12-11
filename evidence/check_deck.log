@@ -1,0 +1,8 @@
+$ python scripts/check_deck.py
+exit_code=0
+
+TOC   [(1, 4), (6, 19), (2, 6), (7, 21), (3, 10), (8, 23), (4, 15), (9, 25), (5, 17), (10, 27)] == actual {1: 4, 2: 6, 3: 10, 4: 15, 5: 17, 6: 19, 7: 21, 8: 23, 9: 25, 10: 27}
+L1L2  page=26 header=['能力项', 'L1（见习）', 'L2（独立）', '说明'] send_row=['向会员直接发送对接话术', '不可以', '可以', 'L1 须提交复核队列，由 L2 及以上代为发送']
+deck  ./deck/member-manager-training-deck.pptx
+RESULT: PASS pages=33 chapters=10 toc_ok=1 notes_nonempty=33/33 examples=4 l1l2_table=1
+RENDERER_CONTRACT png=3200x2000 svg=1600x1000 renderer=chromium

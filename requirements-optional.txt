@@ -1,0 +1,5 @@
+# Optional: only needed to regenerate the deliverable wireframe preview
+# (assets/wireframe-member-profile.png, 3200x2000, headless Chromium at 2x).
+#   pip install -r requirements-optional.txt
+#   python -m playwright install chromium
+playwright==1.64.1
