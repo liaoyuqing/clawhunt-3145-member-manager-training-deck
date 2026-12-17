@@ -9,10 +9,15 @@ Checks
      send match scripts to a member while L2 may
   6. every slide carries non-empty speaker notes
   7. the exported PDF has the same page count as the deck
+  8. every speaker note starts with "讲授时长：N 分钟｜" and the per-slide
+     minutes add up to 120 (tolerance 5 minutes, Q&A included)
+  9. the cover and the agenda both state the total pages and total minutes
+ 10. chapter 7 has a dedicated win-back page (降级 / 暂停 / 不续约 with the
+     3 / 7 / 14 day deadlines) beside the renewal timeline and value review
 
 Usage:  python scripts/check_deck.py [--pptx P] [--pdf P]
 Final line:
-  RESULT: PASS pages=NN chapters=10 toc_ok=1 notes_nonempty=NN/NN examples=4 l1l2_table=1
+  RESULT: PASS pages=NN chapters=10 toc_ok=1 notes_nonempty=NN/NN examples=4 l1l2_table=1 total_minutes=120 winback=1
 """
 
 from __future__ import annotations
@@ -34,6 +39,9 @@ DEFAULT_PDF = ROOT / "deck" / "member-manager-training-deck.pdf"
 PAGE_MIN, PAGE_MAX = 30, 35
 
 EXAMPLE_TITLES = ["能力卡 · 好例", "能力卡 · 坏例", "需求卡 · 好例", "需求卡 · 坏例"]
+NOTE_MINUTES_RE = re.compile(r"^讲授时长：(\d+)\s*分钟[｜|]")
+WINBACK_NEEDLES = ("降级", "暂停", "不续约", "D0",
+                   "3 日内首联", "7 日内方案", "14 日内结案")
 
 
 def slide_texts(slide):
@@ -192,12 +200,40 @@ def check(pptx_path: Path, pdf_path: Path | None):
             problems.append(f"L1/L2 table only {len(rows)} rows")
 
     notes_nonempty = 0
+    minutes = []
     for idx, slide in enumerate(slides, start=1):
-        has = slide.has_notes_slide and slide.notes_slide.notes_text_frame.text.strip()
-        if has:
+        text = (slide.notes_slide.notes_text_frame.text.strip()
+                if slide.has_notes_slide else "")
+        if text:
             notes_nonempty += 1
         else:
             problems.append(f"slide {idx} has empty notes")
+            minutes.append(0)
+            continue
+        m = NOTE_MINUTES_RE.match(text)
+        if not m or int(m.group(1)) <= 0:
+            problems.append(f"slide {idx} notes lack the 讲授时长：N 分钟 prefix")
+            minutes.append(0)
+        else:
+            minutes.append(int(m.group(1)))
+    total_minutes = sum(minutes)
+    if abs(total_minutes - C.TARGET_MINUTES) > C.MINUTES_TOLERANCE:
+        problems.append(
+            f"notes total {total_minutes} min is not ~{C.TARGET_MINUTES} "
+            f"(±{C.MINUTES_TOLERANCE})"
+        )
+    if pages == len(C.SLIDES) and minutes != [int(s["minutes"]) for s in C.SLIDES]:
+        problems.append("per-slide notes minutes drifted from SLIDES[*]['minutes']")
+    # A slide title that names its own duration must agree with the notes.
+    for idx, slide in enumerate(slides, start=1):
+        title_text = " ".join(
+            sh.text_frame.text.strip() for sh in slide.shapes
+            if sh.has_text_frame and 0.9 < sh.top / 914400 < 1.85
+        )
+        for claimed in re.findall(r"（(\d+) 分钟）", title_text):
+            if idx <= len(minutes) and int(claimed) != minutes[idx - 1]:
+                problems.append(
+                    f"slide {idx} title claims {claimed} 分钟 but notes say {minutes[idx - 1]} 分钟")
 
     if pdf_path is None or not pdf_path.exists():
         problems.append(f"PDF missing: {pdf_path}")
@@ -208,6 +244,30 @@ def check(pptx_path: Path, pdf_path: Path | None):
         if doc.page_count != pages:
             problems.append(f"PDF pages {doc.page_count} != deck pages {pages}")
 
+    cover_text = " ".join(slide_texts(slides[0])) if slides else ""
+    if f"{total_minutes} 分钟" not in cover_text or f"全课 {pages} 页" not in cover_text:
+        problems.append("cover does not state the total minutes and page count")
+    if toc_slide is not None:
+        toc_text = " ".join(slide_texts(toc_slide))
+        if f"合计 {total_minutes} 分钟" not in toc_text or f"全课 {pages} 页" not in toc_text:
+            problems.append("agenda does not state the total minutes and page count")
+
+    ch7 = [i for i, s in enumerate(slides, start=1) if chapter_of(s) == 7]
+    winback_page = None
+    for idx in ch7:
+        text = " ".join(slide_texts(slides[idx - 1]))
+        if "挽回" in text and all(n in text for n in WINBACK_NEEDLES):
+            winback_page = idx
+            break
+    winback_ok = 1 if winback_page else 0
+    if not winback_ok:
+        problems.append("chapter 7 lacks a win-back page (降级/暂停/不续约 + 3/7/14 日时限)")
+    if len(ch7) < 3:
+        problems.append(f"chapter 7 only has {len(ch7)} pages (timeline, review, win-back expected)")
+    print(f"TIME  per_slide={minutes} total={total_minutes} "
+          f"target={C.TARGET_MINUTES}±{C.MINUTES_TOLERANCE}")
+    print(f"WINBACK page={winback_page} chapter7_pages={ch7}")
+
     stats = {
         "pages": pages,
         "chapters": chapters_found,
@@ -215,6 +275,8 @@ def check(pptx_path: Path, pdf_path: Path | None):
         "notes_nonempty": notes_nonempty,
         "examples": examples,
         "l1l2_table": l1l2_ok,
+        "total_minutes": total_minutes,
+        "winback": winback_ok,
     }
     return (not problems), stats, problems
 
@@ -239,7 +301,8 @@ def main(argv=None) -> int:
         print(
             "RESULT: PASS pages={pages} chapters={chapters} toc_ok={toc_ok} "
             "notes_nonempty={notes_nonempty}/{pages} examples={examples} "
-            "l1l2_table={l1l2_table}".format(**stats)
+            "l1l2_table={l1l2_table} total_minutes={total_minutes} "
+            "winback={winback}".format(**stats)
         )
         print(renderer_contract_line())
         return 0

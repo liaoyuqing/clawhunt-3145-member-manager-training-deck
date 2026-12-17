@@ -128,3 +128,73 @@ def test_wireframe_slide_embeds_png(prs):
         for shape in s.shapes if shape.shape_type == 13  # MSO_SHAPE_TYPE.PICTURE
     ]
     assert images
+
+
+def _note_minutes(prs):
+    """Per-slide minutes parsed from the '讲授时长：N 分钟｜' notes prefix."""
+    out = []
+    for i, slide in enumerate(prs.slides, start=1):
+        text = slide.notes_slide.notes_text_frame.text.strip()
+        m = re.match(r"^讲授时长：(\d+) 分钟｜", text)
+        assert m, f"slide {i} notes lack the duration prefix"
+        out.append(int(m.group(1)))
+    return out
+
+
+def test_notes_minutes_match_source_and_total_120(prs):
+    # Rework round 1: per-slide minutes in the notes must add up to ~120 and
+    # match the single content source slide by slide.
+    minutes = _note_minutes(prs)
+    assert minutes == [int(s["minutes"]) for s in C.SLIDES]
+    assert len(minutes) == len(C.SLIDES) == 34
+    assert C.total_minutes() == 120
+    assert abs(sum(minutes) - 120) <= C.MINUTES_TOLERANCE
+    assert sum(minutes) == 120
+    # The Q&A is part of the count and lives in the closing slide's minutes.
+    closing = prs.slides[len(prs.slides) - 1].notes_slide.notes_text_frame.text
+    assert "答疑" in closing and minutes[-1] == 7
+
+
+def test_cover_and_agenda_state_the_total_duration(prs):
+    cover = slide_text(prs.slides[0])
+    assert "授课 120 分钟" in cover and "全课 34 页" in cover and "答疑 5 分钟" in cover
+    toc = next(slide_text(s) for s in prs.slides if "目录与页码" in slide_text(s))
+    assert "合计 120 分钟" in toc and "全课 34 页" in toc and "答疑 5 分钟" in toc
+    # The wrap-up footnote is computed from the real page order, not typed.
+    assert "练习与速查（第 30–34 页）" in toc
+
+
+def test_agenda_pages_shifted_after_inserting_winback_page(prs):
+    assert C.chapter_pages() == {1: 4, 2: 6, 3: 10, 4: 15, 5: 17,
+                                6: 19, 7: 21, 8: 24, 9: 26, 10: 28}
+    assert "第 27 页 L1/L2 对照表" in slide_text(prs.slides[29])
+    assert "第 23 页" in prs.slides[20].notes_slide.notes_text_frame.text
+    assert "第 31 页" in prs.slides[1].notes_slide.notes_text_frame.text
+
+
+def test_chapter7_has_one_dedicated_winback_page(prs):
+    ch7 = [(i, slide_text(s)) for i, s in enumerate(prs.slides, start=1)
+           if "§7" in slide_text(s)]
+    assert [i for i, _ in ch7] == [21, 22, 23]
+    winback = [(i, t) for i, t in ch7
+               if "挽回" in t and "3 日内首联" in t]
+    assert len(winback) == 1
+    page, text = winback[0]
+    assert page == 23
+    for needle in ("触发条件", "会员经理动作", "降级", "暂停", "不续约",
+                   "D0", "3 日内首联", "7 日内方案", "14 日内结案", "L3"):
+        assert needle in text, needle
+    # The renewal timeline is still there and points at the new page.
+    assert "续约" in ch7[0][1] and "第 23 页" in prs.slides[20].notes_slide.notes_text_frame.text
+
+
+def test_visible_duration_claims_match_notes(prs):
+    minutes = _note_minutes(prs)
+    for i, slide in enumerate(prs.slides, start=1):
+        title_text = " ".join(
+            sh.text_frame.text.strip() for sh in slide.shapes
+            if sh.has_text_frame and 0.9 < sh.top / 914400 < 1.85
+        )
+        for claimed in re.findall(r"（(\d+) 分钟）", title_text):
+            assert int(claimed) == minutes[i - 1], (i, claimed, minutes[i - 1])
+    assert "三个情景判断（5 分钟）" in slide_text(prs.slides[29])

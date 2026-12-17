@@ -7,7 +7,7 @@ for machines that have no LibreOffice: it reads the shapes of the already built
 PPTX with python-pptx and redraws them with reportlab.
 
 What it guarantees
-  * same page count as the deck (33);
+  * same page count as the deck (34);
   * same copy: every paragraph and table cell is drawn, so a text extraction of
     the result contains the same words;
   * layout is approximate by design - the CID font metrics differ from the
@@ -28,7 +28,7 @@ Default output is `preview/fallback.pdf` (gitignored). The deliverable
 Usage:
   python scripts/export_pdf_fallback.py [--pptx P] [--out P]
 Final line:
-  RESULT: PASS pages=33 pdf_pages=33
+  RESULT: PASS pages=34 pdf_pages=34
 """
 
 from __future__ import annotations

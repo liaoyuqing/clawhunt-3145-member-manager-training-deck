@@ -2,7 +2,7 @@
 
 The deliverable PDF is the LibreOffice export pinned in verify_manifest.json.
 This test covers the other path: a machine with no soffice at all must still be
-able to produce a PDF with the same 33 pages and the same copy.
+able to produce a PDF with the same 34 pages and the same copy.
 """
 
 from __future__ import annotations
@@ -45,13 +45,13 @@ def test_fallback_without_soffice(tmp_path):
     res = _run_fallback(out)
     assert res.returncode == 0, res.stdout + res.stderr
     lines = res.stdout.strip().splitlines()
-    assert lines[-1] == "RESULT: PASS pages=33 pdf_pages=33", lines[-1]
+    assert lines[-1] == "RESULT: PASS pages=34 pdf_pages=34", lines[-1]
     assert "EXTERNAL_PROCESSES 0" in res.stdout
 
     import fitz
 
     doc = fitz.open(str(out))
-    assert doc.page_count == 33 == len(C.SLIDES)
+    assert doc.page_count == 34 == len(C.SLIDES)
     missing = []
     for index, slide in enumerate(C.SLIDES):
         title = _norm(slide["title"])

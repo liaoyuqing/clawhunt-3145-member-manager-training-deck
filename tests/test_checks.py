@@ -15,6 +15,7 @@ def test_check_deck_line():
     assert "chapters=10" in result[0] and "toc_ok=1" in result[0]
     assert "notes_nonempty=" in result[0] and "examples=4" in result[0]
     assert "l1l2_table=1" in result[0]
+    assert "total_minutes=120" in result[0] and "winback=1" in result[0]
 
 
 def test_check_deck_prints_renderer_contract():

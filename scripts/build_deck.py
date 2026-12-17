@@ -47,6 +47,20 @@ FONT = "Microsoft YaHei"
 SLIDE_W = Inches(13.333)
 SLIDE_H = Inches(7.5)
 TOTAL = len(C.SLIDES)
+TOTAL_MINUTES = C.total_minutes()
+
+
+def cover_timing_text():
+    """Prominent total-time line on the cover, derived from SLIDES."""
+    return (f"授课 {TOTAL_MINUTES} 分钟 · 全课 {TOTAL} 页"
+            f"（含第 {TOTAL} 页答疑 5 分钟）")
+
+
+def practice_footer_text():
+    """Agenda footnote: the wrap-up page span is computed, never typed by hand."""
+    pages = C.practice_pages()
+    span = f"第 {pages[0]}–{pages[-1]} 页" if pages else "见正文"
+    return f"练习与速查（{span}）：情景判断、考核表、常见错误、红线十条、下一步"
 
 
 def _set_cjk(run, size=None, bold=None, color=None, font=FONT):
@@ -154,6 +168,9 @@ def render_cover(prs, spec, page_no):
     _, tf = textbox(slide, Inches(0.9), Inches(4.62), Inches(11.5), Inches(0.5))
     add_para(tf, spec["lead"], size=15, color=RGBColor(0xA9, 0xBC, 0xD6), first=True)
 
+    _, tf = textbox(slide, Inches(0.9), Inches(5.12), Inches(11.5), Inches(0.4))
+    add_para(tf, cover_timing_text(), size=17, bold=True, color=RGBColor(0x8F, 0xB4, 0xF0), first=True)
+
     add_rect(slide, Inches(0.9), Inches(5.62), Inches(11.5), Inches(0.01), RGBColor(0x35, 0x4A, 0x67))
     _, tf = textbox(slide, Inches(0.9), Inches(5.8), Inches(11.5), Inches(0.5))
     add_para(tf, spec["footnote"], size=11, color=RGBColor(0x8D, 0x9E, 0xB5), first=True)
@@ -183,8 +200,7 @@ def render_toc(prs, spec, page_no):
         add_rect(slide, x, y + Inches(0.42), col_w, Inches(0.008), LINE)
 
     _, tf = textbox(slide, Inches(0.85), Inches(6.35), Inches(11.6), Inches(0.4))
-    add_para(tf, "练习与速查（第 29 页起）：情景判断、考核表、常见错误、红线十条",
-             size=12, color=GRAY, first=True)
+    add_para(tf, practice_footer_text(), size=12, color=GRAY, first=True)
     return slide
 
 
@@ -345,7 +361,7 @@ def build_pptx() -> Path:
     prs.slide_height = SLIDE_H
     for i, spec in enumerate(C.SLIDES, start=1):
         slide = RENDERERS[spec["kind"]](prs, spec, i)
-        notes = C.notes_text(spec).strip()
+        notes = C.notes_with_duration(spec)
         if not notes:
             raise SystemExit(f"slide {i} has empty speaker notes")
         slide.notes_slide.notes_text_frame.text = notes
@@ -427,6 +443,8 @@ def verify() -> dict:
         "pages": pages,
         "pdf_pages": pdf_pages,
         "notes_nonempty": notes_nonempty,
+        "total_minutes": C.total_minutes(),
+        "minutes": [int(s["minutes"]) for s in C.SLIDES],
         "chapters": len(C.CHAPTERS),
         "chapter_pages": C.chapter_pages(),
         "pptx_bytes": PPTX_PATH.stat().st_size,
@@ -448,6 +466,7 @@ def main() -> int:
     meta = verify()
     print(f"META  pages={meta['pages']} pdf_pages={meta['pdf_pages']} "
           f"notes={meta['notes_nonempty']}/{meta['pages']}")
+    print(f"TIME  total_minutes={meta['total_minutes']} minutes={meta['minutes']}")
     print(f"TOC   {C.agenda_lines()}")
     print("RESULT: BUILD OK")
     return 0

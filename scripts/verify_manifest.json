@@ -6,8 +6,8 @@
       "sha256": "87e9f22419f1e2faf21a67c4e10577d0de395d9081eaf6c008d385f5ae1e794a"
     },
     "README.md": {
-      "bytes": 10824,
-      "sha256": "b112de376cdac426120d3422d034d89e3f79a085033dfc56cc75f860c651424a"
+      "bytes": 13097,
+      "sha256": "0a35e351b45c2c48b2278d56e330602548ec0d3d8caad4a11d3610616dca5378"
     },
     "assets/wireframe-member-profile.png": {
       "bytes": 331532,
@@ -18,44 +18,44 @@
       "sha256": "b1e531a38ec473e7fdfb30a79131c2723be6a5aacf491dcbb0257412e0bc239a"
     },
     "deck/build_meta.json": {
-      "bytes": 470,
-      "sha256": "a58a478da8730345801f4a65393832503470e103afac1fecf2bc24af81e884f4"
+      "bytes": 788,
+      "sha256": "9cea65e2ee67d5e15ffbb2c9dab0575af53f7f8a58ed0f069d9bf1c4957a7842"
     },
     "deck/member-manager-training-deck.pdf": {
-      "bytes": 1723389,
-      "sha256": "5579fee20291bec7a2dea83a237e5c22c7a21fd606e640582bfc6cfe5d0a0aa8"
+      "bytes": 1763405,
+      "sha256": "5cfee989cbd0a3e9c369b46186f0cc0e9369940ecf54b7ba9c7790f426d1709f"
     },
     "deck/member-manager-training-deck.pptx": {
-      "bytes": 455656,
-      "sha256": "338966fa4cda8a12360eeb25303db788a250b167e3ca2043f7dc459b85e87271"
+      "bytes": 461469,
+      "sha256": "f579577ec37d6b47d51122650bd4f39229e80f1f50055c6b4e2a9e3616e5c88b"
     },
     "evidence/assets.log": {
       "bytes": 649,
-      "sha256": "de8c33d86c14d839e536cfb810aaf8f727a4ff9438771fba2c1e0ca0798f89b1"
+      "sha256": "ebe629d18d17cb435b37820d420875ed8586b64d7f087602b82df946432c68dd"
     },
     "evidence/build.log": {
-      "bytes": 586,
-      "sha256": "a03ca15aaa4fbac1f30cab9493773fd64d20d799910c86c8aaf5a2868adb44b9"
+      "bytes": 722,
+      "sha256": "eaf89e6530e15e6f688336dd1b66416b91708df79a26fde82ac0ad467ec856fb"
     },
     "evidence/check_content_safety.log": {
       "bytes": 168,
       "sha256": "8e3a3255539fbbf7e1ba0b603af8be28548a99b5b781fe160da99e591b73f2ba"
     },
     "evidence/check_deck.log": {
-      "bytes": 637,
-      "sha256": "5b92584642d1494b1ae90838ee5ea37f90d79e7c6fe26b4c5a1c2442d7b2ca42"
+      "bytes": 854,
+      "sha256": "769a1332d09d1b6574362cb392dcd9736a2ebed3eee6c48575355349bb79a4e8"
     },
     "evidence/check_fiction.log": {
       "bytes": 379,
       "sha256": "87f0cc18445fd1235baaa1333dd703c229a6e46db35b4ae82528376238edeab7"
     },
     "evidence/pytest.log": {
-      "bytes": 1004,
-      "sha256": "2c49cb3bc1f4fd055f65255582d1aecc3fc8161e4ee2c1c1c3893bde131cdbf6"
+      "bytes": 1621,
+      "sha256": "8226bb72cc2b375f3140227ede1d8c7d9b4b97da50b67a3abd8d15f0aecf300c"
     },
     "evidence/verify_manifest.log": {
       "bytes": 233,
-      "sha256": "b46b2687f57bef940679e0e2bbaf254835f34ddd8dc16bb51e3420c4b4f44eaa"
+      "sha256": "2dc706f54b113f145d5c1af0b98eb7d55c97309f21c0b31b2ac667660dea58e4"
     },
     "evidence/wireframe-smoke.log": {
       "bytes": 286,
@@ -82,16 +82,16 @@
       "sha256": "b91a41f2b768d638e6f62c3944a2fe85add0c7369fe495a8d9e7a22d56f5813c"
     },
     "scripts/build_deck.py": {
-      "bytes": 17140,
-      "sha256": "ba57a135934e33681265d622075630b36b378262968e97fed42104a407c5076b"
+      "bytes": 18012,
+      "sha256": "2aafaa963d547cb33b4e60dc934806828dae1973f4c26bf65074cb285f70fee9"
     },
     "scripts/check_content_safety.py": {
       "bytes": 7419,
       "sha256": "de4493c422b1a2d79e6e56ef2d6542c611ed11d14cbc4deda0c786dce3d01a7c"
     },
     "scripts/check_deck.py": {
-      "bytes": 9625,
-      "sha256": "d8b0c5e80ecbbfe19a0d02ad3ffbd3194c22dc2fe3cd02713a7f1b3106cf04a5"
+      "bytes": 13012,
+      "sha256": "482142eda16bfc27cdb0feccad89184981628f42587da407151a43a3cccf45e4"
     },
     "scripts/check_fiction.py": {
       "bytes": 5957,
@@ -102,12 +102,12 @@
       "sha256": "259bb3a5bd114b279af8a77412c79225c5428c5febab5e373514165c8923a691"
     },
     "scripts/deck_content.py": {
-      "bytes": 45709,
-      "sha256": "899602110f97b6a6173305d31b1d01cd0452237c3517f01f3dc0f7901f298426"
+      "bytes": 51766,
+      "sha256": "15fe4917464864ba5e381340a512791105a27fa0a4d5bad160e8ab12256df5bf"
     },
     "scripts/export_pdf_fallback.py": {
       "bytes": 17845,
-      "sha256": "37537c2aa8f2df03c7ba292627890749ca564964631509a05f83f06d5812ddf8"
+      "sha256": "abc3f2ca9a92613f29429b936e4721cbfd59faf95e9d75bca6475614c4374c5f"
     },
     "scripts/fetch_and_verify.py": {
       "bytes": 8973,
@@ -130,12 +130,12 @@
       "sha256": "d7dabe325a614e0dfb1fe85a9d5f65f36dd16ab9d990d97222a99996c8c9fdcf"
     },
     "tests/test_checks.py": {
-      "bytes": 1598,
-      "sha256": "9b70166df1f38c2897fc9b32efa064b592b78bd85d972f9fabf152108e12a508"
+      "bytes": 1671,
+      "sha256": "4e3e9175a6ff8e689c7a263a6f92e3c90c41651326fc14305dff3c0b5b69ccbb"
     },
     "tests/test_deck.py": {
-      "bytes": 4264,
-      "sha256": "5e42460320b4cdbe8db727afbde456010b21d420543f0a5147e27f98272e2093"
+      "bytes": 7589,
+      "sha256": "72cac15a96d6d55b2aba80475983f341e6f99ff5461e62d3cd99ff27b685f8d7"
     },
     "tests/test_negative_controls.py": {
       "bytes": 3306,
@@ -143,7 +143,7 @@
     },
     "tests/test_pdf_fallback.py": {
       "bytes": 2889,
-      "sha256": "2dd7d0f5e84e2c0d45684ca963c294d9051ab1cacf101e3ed08b9bd118b4b944"
+      "sha256": "7a250f324a781ec8afd722ef06278aeba05244abe2fc3003383613eeb1f47771"
     },
     "tests/test_renderer_contract.py": {
       "bytes": 2137,
@@ -161,5 +161,5 @@
   "repo": "liaoyuqing/clawhunt-3145-member-manager-training-deck",
   "repo_files_count": 39,
   "schema": 1,
-  "total_bytes": 2681875
+  "total_bytes": 2744979
 }
